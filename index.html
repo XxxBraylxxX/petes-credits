@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pete's Credits</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background: #f1f5f9; color: #0f172a; padding: 24px; }
+.shell { max-width: 1160px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); }
+
+/* Topbar */
+.topbar { display: flex; align-items: center; gap: 30px; height: 72px; padding: 0 32px; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 19px; font-weight: 800; color: #0f172a; text-decoration: none; letter-spacing: -0.3px; }
+.brand-icon { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #0284c7; color: #fff; font-size: 15px; }
+.brand span:not(.brand-icon) { color: #0284c7; }
+.nav { display: flex; align-items: center; gap: 28px; height: 100%; margin-left: auto; }
+.nav a { position: relative; display: flex; align-items: center; height: 100%; font-size: 14px; font-weight: 500; color: #64748b; text-decoration: none; transition: color 0.15s; }
+.nav a:hover { color: #0f172a; }
+.nav a.active { color: #0284c7; font-weight: 600; }
+.nav a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2.5px; background: #0284c7; border-radius: 2px 2px 0 0; }
+.account { display: flex; align-items: center; gap: 12px; padding-left: 24px; border-left: 1px solid #e2e8f0; }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #6366f1; color: #fff; font-size: 14px; font-weight: 700; }
+.account strong { display: block; font-size: 12px; color: #0f172a; }
+.account small { font-size: 11px; color: #64748b; }
+
+/* Hero */
+.hero { position: relative; display: flex; align-items: center; min-height: 320px; padding: 0 32px; overflow: hidden; background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #e0f2fe 100%); border-bottom: 1px solid #e2e8f0; }
+.hero-bg { position: absolute; right: 0; top: 0; bottom: 0; width: 55%; background: url("images/hero.jpg") right center / cover no-repeat; mask-image: linear-gradient(90deg, transparent 0%, black 35%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 35%); }
+.hero-copy { position: relative; z-index: 2; max-width: 500px; padding: 40px 0; }
+.eyebrow { margin-bottom: 10px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #0284c7; text-transform: uppercase; }
+.hero h1 { margin-bottom: 14px; font-size: 42px; font-weight: 800; line-height: 1.08; color: #0f172a; letter-spacing: -0.5px; }
+.hero p { margin-bottom: 22px; font-size: 14px; line-height: 1.6; color: #475569; }
+.hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.gold { display: inline-flex; align-items: center; gap: 6px; padding: 12px 22px; border-radius: 8px; background: #f59e0b; color: #0f172a; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25); transition: background 0.15s, transform 0.15s; }
+.gold:hover { background: #fbbf24; transform: translateY(-1px); }
+.trust-pill { max-width: 100%; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; background: #ffffff; border: 1px solid #e2e8f0; font-size: 12px; font-weight: 500; color: #475569; }
+
+/* Games Grid */
+.games { padding: 32px 32px 24px; background: #f8fafc; }
+.heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.heading h2 { font-size: 22px; font-weight: 800; color: #0f172a; }
+#search { width: 250px; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 13px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+#search::placeholder { color: #94a3b8; }
+#search:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px; }
+.game { display: flex; flex-direction: column; padding: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; color: #0f172a; text-decoration: none; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s; }
+.game:hover { transform: translateY(-3px); border-color: #0284c7; box-shadow: 0 10px 20px rgba(2, 132, 199, 0.1); }
+.art { position: relative; display: flex; align-items: center; justify-content: center; height: 155px; margin-bottom: 10px; padding: 6px; border-radius: 8px; overflow: hidden; text-align: center; font-weight: 700; color: #fff; }
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.game strong { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.3; }
+.price-tag { display: inline-block; align-self: flex-start; margin-top: auto; padding: 3px 8px; border-radius: 6px; background: #eff6ff; color: #0284c7; font-size: 11px; font-weight: 600; }
+.btn { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; padding: 7px; border-radius: 6px; background: rgba(255, 255, 255, 0.94); color: #0f172a; text-align: center; font-size: 12px; font-weight: 700; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); opacity: 1; transition: opacity 0.2s, transform 0.2s, background 0.15s, color 0.15s; }
+.game:hover .btn { background: #0284c7; color: #ffffff; }
+/* Hide the Top Up label until hover (or keyboard focus) on devices that can hover. Touch screens keep it visible. */
+@media (hover: hover) {
+  .btn { opacity: 0; transform: translateY(8px); }
+  .game:hover .btn, .game:focus-visible .btn { opacity: 1; transform: none; }
+}
+/* Touch screens have no hover, so the whole card is the button and the image stays uncovered. */
+@media (hover: none) {
+  .btn { display: none; }
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip { padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 99px; background: #ffffff; color: #475569; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.chip:hover { border-color: #0284c7; color: #0284c7; }
+.chip.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+#empty { display: none; padding: 36px 0; text-align: center; color: #64748b; font-size: 14px; }
+
+/* Footer */
+.footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px 32px; background: #ffffff; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; }
+.footer-links { display: flex; align-items: center; gap: 18px; }
+.footer a { color: #475569; text-decoration: none; font-weight: 500; }
+.footer a:hover { color: #0284c7; }
+.pay-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pay-logos .slot { display: none; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff; }
+.pay-logos .slot img { display: block; height: 22px; width: auto; max-width: 70px; object-fit: contain; }
+.pay-badges { display: flex; gap: 6px; }
+.pay-badge { padding: 3px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 10px; font-weight: 700; color: #334155; background: #f8fafc; }
+
+/* Auth Modal */
+@keyframes pop { from { opacity: 0; transform: scale(0.96) translateY(10px); } to { opacity: 1; transform: none; } }
+.login-btn { padding: 9px 18px; border: none; border-radius: 8px; background: #0284c7; color: #ffffff; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.15s; }
+.login-btn:hover { background: #0369a1; }
+.logout { margin-left: 8px; padding: 0; border: none; background: none; color: #64748b; font-size: 11px; text-decoration: underline; cursor: pointer; }
+.logout:hover { color: #0f172a; }
+.auth { display: none; position: fixed; inset: 0; z-index: 50; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(3px); }
+.auth.open { display: flex; }
+.auth-box { position: relative; width: 100%; max-width: 380px; padding: 28px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18); animation: pop 0.2s ease-out; }
+.auth-close { position: absolute; top: 12px; right: 16px; border: none; background: none; color: #94a3b8; font-size: 24px; cursor: pointer; }
+.auth-close:hover { color: #0f172a; }
+.auth-box h3 { margin-bottom: 4px; font-size: 20px; color: #0f172a; }
+.auth-box p { margin-bottom: 10px; font-size: 13px; color: #64748b; }
+.auth-box label { display: block; margin: 14px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #475569; }
+.auth-box input { width: 100%; padding: 11px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 14px; outline: none; }
+.auth-box input:focus { border-color: #0284c7; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12); }
+.auth-error { min-height: 16px; margin-top: 10px; font-size: 12px; color: #dc2626; }
+.auth-submit { width: 100%; margin-top: 8px; padding: 12px; border: none; border-radius: 8px; background: #0284c7; color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer; }
+.auth-submit:hover { background: #0369a1; }
+.auth-switch { margin-top: 16px; text-align: center; font-size: 13px; color: #64748b; }
+.auth-switch a { color: #0284c7; font-weight: 600; cursor: pointer; }
+
+.g-wild-rift .art img, .g-free-fire .art img { transform: scale(1.25); }
+.g-steam-wallet .art { background: #0f172a !important; }
+.g-steam-wallet .art img { inset: auto; width: 140px; height: 140px; object-fit: cover; clip-path: circle(49%); }
+
+@media (max-width: 700px) {
+  body { padding: 10px; }
+  .topbar { flex-wrap: wrap; height: auto; gap: 12px; padding: 14px 16px; }
+  .account { margin-left: auto; padding-left: 0; border-left: none; }
+  .nav { order: 3; flex-wrap: wrap; width: 100%; height: auto; margin-left: 0; padding-bottom: 4px; gap: 18px; }
+  .hero { padding: 0 18px; min-height: 260px; }
+  .hero h1 { font-size: 30px; }
+  .hero-copy { min-width: 0; }
+  .hero p br { display: none; }
+  .games { padding: 20px 16px; }
+  .heading { flex-direction: column; align-items: stretch; }
+  #search { width: 100%; }
+  .footer { padding: 18px 16px; }
+
+  /* Game cards: two per row, square images */
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .game { padding: 8px; border-radius: 10px; }
+  .art { height: auto; aspect-ratio: 1 / 1; margin-bottom: 8px; font-size: 13px; }
+  .game strong { font-size: 13px; margin-bottom: 4px; }
+  .price-tag { font-size: 10px; }
+  .price-tag { line-height: 1.35; }
+  .price-tag span { display: block; }
+  .price-tag .sep { display: none; }
+  .g-steam-wallet .art img { width: 80%; height: auto; aspect-ratio: 1 / 1; }
+}
+</style>
+</head>
+
+<body>
+<div class="shell">
+  <div class="topbar">
+    <a class="brand" href="index.html"><span class="brand-icon">&#9670;</span>PETE'S <span>CREDITS</span></a>
+    <div class="nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="#games">Games</a>
+      <a href="#footer">Support</a>
+      <a href="admin.html" id="adminLink" style="display:none">Restock</a>
+      <a href="cart.html" id="cartBtn" style="position:relative;">Cart <span id="cartCount" style="display:none; margin-left:4px; background:#0284c7; color:#ffffff; font-size:10px; font-weight:700; border-radius:99px; padding:2px 6px;">0</span></a>
+    </div>
+    <div class="account" id="account"></div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-copy">
+      <div class="eyebrow">POWER UP YOUR PLAY</div>
+      <h1>INSTANT TOP-UP<br>FOR GAMERS!</h1>
+      <p>Easy top-ups for your favorite games.<br> Compare packages and payment fees in one place.</p>
+      <div class="hero-actions">
+        <a class="gold" href="#games">GET STARTED NOW &rarr;</a>
+        <span class="trust-pill">Popular games &bull; Local payment options</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="games" id="games">
+    <div class="heading">
+      <div><div class="eyebrow">CHOOSE YOUR GAME</div><h2>FEATURED GAMES</h2></div>
+      <input id="search" type="text" placeholder="Search games...">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p id="empty">No games found.</p>
+  </div>
+
+  <div class="footer" id="footer">
+    <div><strong>PETE'S CREDITS</strong> &copy; 2026 &bull; A student project. No real payments are processed.</div>
+    <div class="footer-links">
+      <a href="#games">Games</a>
+      <a href="#footer">Support</a>
+      <div class="pay-logos" id="payLogos" aria-label="Accepted payment methods"></div>
+    </div>
+  </div>
+</div>
+
+<div class="auth" id="auth">
+  <div class="auth-box">
+    <button class="auth-close" id="authClose">&times;</button>
+    <h3 id="authTitle">Log in</h3>
+    <p id="authNote">Welcome back.</p>
+    <label>EMAIL</label>
+    <input id="authUser" type="email" autocomplete="email" placeholder="yourname@gmail.com">
+    <label>PASSWORD</label>
+    <input id="authPass" type="password" placeholder="Password">
+    <div id="authConfirmRow" style="display:none"><label>CONFIRM PASSWORD</label><input id="authConfirm" type="password" placeholder="Confirm password"></div>
+    <div class="auth-error" id="authError"></div>
+    <button class="auth-submit" id="authSubmit">LOG IN</button>
+    <div class="auth-switch"><span id="authSwitchText">New here?</span> <a id="authSwitch">Create account</a></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+const grid = document.getElementById('grid');
+const empty = document.getElementById('empty');
+
+function slug(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+let currentGenre = 'All';
+const chipsEl = document.getElementById('chips');
+
+['All'].concat(Array.from(new Set(Object.values(genres)))).forEach(function (g) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip' + (g === 'All' ? ' active' : '');
+  b.textContent = g;
+  b.addEventListener('click', function () {
+    currentGenre = g;
+    Array.from(chipsEl.children).forEach(function (c) { c.classList.toggle('active', c === b); });
+    render(document.getElementById('search').value);
+  });
+  chipsEl.appendChild(b);
+});
+
+function render(filter) {
+  grid.innerHTML = '';
+  const names = Object.keys(data).filter(function (n) {
+    return n.toLowerCase().includes(filter.toLowerCase()) &&
+      (currentGenre === 'All' || genres[n] === currentGenre);
+  });
+  empty.style.display = names.length ? 'none' : 'block';
+  names.forEach(function (name) {
+    const a = document.createElement('a');
+    a.className = 'game g-' + slug(name);
+    a.href = 'topup.html?game=' + encodeURIComponent(name);
+
+    const packs = data[name].packages || data[name].amounts || [];
+    const minPrice = packs.length ? 'From PHP ' + packs[0][1] : 'View packages';
+
+    a.innerHTML =
+      '<div class="art" style="background:' + data[name].color + '">' +
+        name +
+        '<span class="btn">Top Up</span>' +
+      '</div>' +
+      '<strong>' + name + '</strong>' +
+      '<span class="price-tag"><span>' + (genres[name] || 'Game') + '</span><span class="sep"> &bull; </span><span>' + minPrice + '</span></span>';
+
+    const img = document.createElement('img');
+    img.alt = name;
+    img.addEventListener('load', function () { a.querySelector('.art').appendChild(img); });
+    img.src = 'images/' + slug(name) + '.png';
+    a.addEventListener('click', function (e) {
+      if (!currentUser) {
+        e.preventDefault();
+        pendingGame = name;
+        openAuth();
+      }
+    });
+    grid.appendChild(a);
+  });
+}
+
+document.getElementById('search').addEventListener('input', function (e) {
+  render(e.target.value);
+});
+
+render('');
+
+const account = document.getElementById('account');
+const auth = document.getElementById('auth');
+let signUp = false;
+let currentUser = null;
+let currentRole = null;
+try { currentUser = localStorage.getItem('levelup_user'); currentRole = localStorage.getItem('pete_role'); } catch (e) {}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function renderAccount() {
+  const adminLink = document.getElementById('adminLink');
+  if (adminLink) adminLink.style.display = currentRole === 'admin' ? '' : 'none';
+  if (currentUser) {
+    account.innerHTML = '<div class="avatar">' + esc(currentUser[0]).toUpperCase() + '</div><div><strong>' + esc(currentUser) + '</strong><small>' + (currentRole === 'admin' ? 'Admin' : 'Customer') + ' <button class="logout" id="logoutBtn">Log out</button></small></div>';
+    document.getElementById('logoutBtn').addEventListener('click', function () {
+      currentUser = null;
+      currentRole = null;
+      try { localStorage.removeItem('levelup_user'); localStorage.removeItem('pete_role'); } catch (e) {}
+      renderAccount();
+    });
+  } else {
+    account.innerHTML = '<button class="login-btn" id="loginBtn">LOG IN</button>';
+    document.getElementById('loginBtn').addEventListener('click', openAuth);
+  }
+}
+
+function setMode(isSignUp) {
+  signUp = isSignUp;
+  document.getElementById('authTitle').textContent = isSignUp ? 'Create account' : 'Log in';
+  document.getElementById('authSubmit').textContent = isSignUp ? 'SIGN UP' : 'LOG IN';
+  document.getElementById('authConfirmRow').style.display = isSignUp ? 'block' : 'none';
+  document.getElementById('authSwitchText').textContent = isSignUp ? 'Already have an account?' : 'New here?';
+  document.getElementById('authSwitch').textContent = isSignUp ? 'Log in' : 'Create account';
+  document.getElementById('authError').textContent = '';
+}
+
+let pendingGame = null;
+
+function openAuth() {
+  setMode(false);
+  document.getElementById('authNote').textContent = pendingGame ? 'Please log in first to top up ' + pendingGame + '.' : 'Welcome back.';
+  auth.classList.add('open');
+  document.getElementById('authUser').focus();
+}
+
+function closeAuth() {
+  auth.classList.remove('open');
+  pendingGame = null;
+}
+
+const nextGame = new URLSearchParams(window.location.search).get('next');
+if (nextGame && data[nextGame]) {
+  if (currentUser) {
+    window.location.href = 'topup.html?game=' + encodeURIComponent(nextGame);
+  } else {
+    pendingGame = nextGame;
+    openAuth();
+  }
+}
+
+document.getElementById('authClose').addEventListener('click', closeAuth);
+auth.addEventListener('click', function (e) { if (e.target === auth) closeAuth(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAuth(); });
+document.getElementById('authSwitch').addEventListener('click', function () { setMode(!signUp); });
+auth.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('authSubmit').click(); });
+
+// Only Gmail addresses are accepted.
+const GMAIL = /^[A-Za-z0-9._%+-]+@gmail\.com$/i;
+
+document.getElementById('authSubmit').addEventListener('click', async function () {
+  const email = document.getElementById('authUser').value.trim();
+  const pass = document.getElementById('authPass').value;
+  const error = document.getElementById('authError');
+  if (!GMAIL.test(email)) {
+    error.textContent = 'Only Gmail addresses are accepted (example@gmail.com).';
+    return;
+  }
+  if (pass.length < 6) {
+    error.textContent = 'Password must be at least 6 characters.';
+    return;
+  }
+  if (signUp && pass !== document.getElementById('authConfirm').value) {
+    error.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  const key = email.toLowerCase();
+  const accounts = Auth.readAccounts();
+  let role = 'customer';
+  let display = key.split('@')[0];
+
+  if (key === adminAccount.email.toLowerCase()) {
+    // Admin login (cannot be registered by customers)
+    if (signUp) { error.textContent = 'That email is reserved.'; return; }
+    if (pass !== adminAccount.password) { error.textContent = 'Wrong email or password.'; return; }
+    role = 'admin';
+    display = 'admin';
+  } else if (signUp) {
+    if (accounts[key]) { error.textContent = 'That email is already registered. Try logging in.'; return; }
+    accounts[key] = { name: display, hash: await Auth.hash(key, pass), role: 'customer' };
+    Auth.saveAccounts(accounts);
+  } else {
+    const acc = accounts[key];
+    if (!acc || acc.hash !== await Auth.hash(key, pass)) {
+      error.textContent = 'Wrong email or password. New here? Create an account.';
+      return;
+    }
+    display = acc.name;
+  }
+
+  currentUser = display;
+  currentRole = role;
+  try {
+    localStorage.setItem('levelup_user', display);
+    localStorage.setItem('pete_role', role);
+  } catch (e) {}
+  document.getElementById('authPass').value = '';
+  document.getElementById('authConfirm').value = '';
+  const goTo = pendingGame;
+  closeAuth();
+  renderAccount();
+  if (goTo) window.location.href = 'topup.html?game=' + encodeURIComponent(goTo);
+  else if (role === 'admin') window.location.href = 'admin.html';
+});
+
+renderAccount();
+
+// Accepted payment logos in the footer (images/payments/<name>.png, .svg or .webp).
+(function () {
+  const box = document.getElementById('payLogos');
+  if (!box || typeof paymentMethods === 'undefined') return;
+  Object.keys(paymentMethods).forEach(function (name) {
+    const slot = document.createElement('span');
+    slot.className = 'slot';
+    box.appendChild(slot);
+    (function find(exts) {
+      if (!exts.length) return;
+      const img = new Image();
+      img.alt = name;
+      img.title = name;
+      img.addEventListener('load', function () { slot.appendChild(img); slot.style.display = 'block'; });
+      img.addEventListener('error', function () { find(exts.slice(1)); });
+      img.src = 'images/payments/' + slug(name) + '.' + exts[0];
+    })(['png', 'svg', 'webp']);
+  });
+})();
+
+const cartBtn = document.getElementById('cartBtn');
+const cartCount = document.getElementById('cartCount');
+
+function updateCartBadge() {
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem('pete_cart')) || []; } catch (e) { cart = []; }
+  if (cart.length > 0) {
+    cartCount.style.display = 'inline-block';
+    cartCount.textContent = cart.reduce(function (n, i) { return n + (Number(i.qty) || 1); }, 0);
+  } else {
+    cartCount.style.display = 'none';
+  }
+}
+
+// The cart page lists every game with a pending order. Logged-out visitors log in first.
+cartBtn.addEventListener('click', function (e) {
+  if (!currentUser) {
+    e.preventDefault();
+    openAuth();
+  }
+});
+
+updateCartBadge();
+</script>
+</body>
+</html>
